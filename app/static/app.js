@@ -4,6 +4,7 @@ let state = null;
 let route = window.location.hash.replace("#", "") || "home";
 let journeyTab = "overview";
 let selectedPreview = "home-india";
+let selectedDocument = null;
 let busy = false;
 let setupStep = 0;
 let toastTimer = null;
@@ -148,6 +149,27 @@ function escapeHtml(value) {
   return String(value ?? "").replace(/[&<>'"]/g, (character) => ({
     "&": "&amp;", "<": "&lt;", ">": "&gt;", "'": "&#39;", '"': "&quot;",
   })[character]);
+}
+
+const documentProfiles = {
+  "src-profile": { name: "Priya_move_profile.pdf", type: "Profile", pages: 2, size: "184 KB", date: "Aug 02", origin: "Added by Priya", mark: "PS" },
+  "src-admission": { name: "Northstar_admission_letter.pdf", type: "Admission", pages: 3, size: "426 KB", date: "Jul 18", origin: "University portal", mark: "NU" },
+  "src-onboarding": { name: "International_onboarding_guide.pdf", type: "Official guide", pages: 12, size: "1.8 MB", date: "Jul 21", origin: "University portal", mark: "GO" },
+  "src-flight": { name: "Air_India_AI173_itinerary.pdf", type: "Travel", pages: 2, size: "238 KB", date: "Aug 04", origin: "Gmail import", mark: "AI" },
+  "src-lease": { name: "Harbor_House_move-in.pdf", type: "Housing", pages: 4, size: "692 KB", date: "Aug 06", origin: "Gmail import", mark: "HH" },
+  "src-orientation": { name: "Orientation_invitation.eml", type: "Official email", pages: 1, size: "42 KB", date: "Aug 08", origin: "Northstar inbox", mark: "GO" },
+};
+
+function documentProfile(source, index) {
+  return documentProfiles[source.id] || {
+    name: `${source.title.replace(/[^a-z0-9]+/gi, "_").replace(/^_|_$/g, "")}.${source.kind.includes("requirement") ? "eml" : "pdf"}`,
+    type: source.kind.replaceAll("_", " "),
+    pages: source.page ? Number.parseInt(source.page, 10) || 1 : 1,
+    size: `${96 + index * 37} KB`,
+    date: "Just now",
+    origin: source.issuer,
+    mark: source.issuer.split(/\s+/).slice(0, 2).map((part) => part[0]).join("").toUpperCase(),
+  };
 }
 
 function toast(message) {
@@ -377,31 +399,40 @@ function renderJourney() {
 
 function renderDemoConsole() {
   const index = phaseIndex();
-  let title = "Live Taskmaster scenario";
-  let detail = "The plan is stable. Deliver the official schedule change to wake the agents.";
-  let label = "Receive schedule change";
+  let title = "Northstar University inbox";
+  let detail = "International Office connected · Last checked a moment ago";
+  let context = "No unread changes";
+  let label = "Check for updates";
   let action = "advance";
   if (busy) {
-    detail = "Gemini and the policy-bound agent loop are processing the external change.";
-    label = "Agents working…";
+    title = "Checking connected sources";
+    detail = "Comparing new official messages with Priya's current journey";
+    context = "Secure sync in progress";
+    label = "Checking…";
   } else if (state.phase === "inquiry_sent") {
-    detail = "The inquiry is out. Deliver the university's external reply to close the loop.";
-    label = "Receive university reply";
+    title = "Official inquiry sent";
+    detail = "Northstar Global Office · Awaiting a response in the connected inbox";
+    context = "Sent securely · just now";
+    label = "Check for reply";
   } else if (state.phase === "reply_received" && pendingDecision()) {
-    detail = "Everything safe is complete. One consequential acknowledgement belongs to Priya.";
-    label = "Review Priya's decision";
+    title = "New reply verified";
+    detail = "A free remote slot is held · Priya's acknowledgement is required";
+    context = "1 decision ready";
+    label = "Review decision";
     action = "decision";
   } else if (state.phase === "reply_received") {
-    detail = "The alternate path is approved. Replay the original event to prove retry safety.";
-    label = "Test duplicate delivery";
-    action = "duplicate";
+    title = "Journey reconciled";
+    detail = "All conflicts cleared · Original travel and housing plans preserved";
+    context = "Monitoring resumed";
+    label = "View activity";
+    action = "activity";
   }
-  return `<section class="demo-console">
-    <span class="demo-console-icon">⚡</span>
-    <div><strong>${title}</strong><span>${detail}</span></div>
-    <div class="demo-phase">${[0,1,2].map((step) => `<i class="${step <= index ? "active" : ""}"></i>`).join("")}</div>
+  return `<section class="signal-console">
+    <span class="signal-console-icon">✉</span>
+    <div class="signal-copy"><strong>${title}</strong><span>${detail}</span></div>
+    <div class="signal-context"><i></i><span>${context}</span><div class="demo-phase">${[0,1,2].map((step) => `<b class="${step <= index ? "active" : ""}"></b>`).join("")}</div></div>
     <button class="button primary" data-demo-action="${action}" ${busy ? "disabled" : ""}>${label} <span>→</span></button>
-    ${state.phase !== "ready" && !busy ? '<button class="button link" data-demo-action="reset" style="grid-column:2">Reset scenario</button>' : ""}
+    ${state.phase !== "ready" && !busy ? '<button class="signal-reset" data-demo-action="reset" title="Return the guided workspace to its initial state">Restart walkthrough</button>' : ""}
   </section>`;
 }
 
@@ -482,7 +513,7 @@ function renderActionCard(action) {
 
 function renderPlan() {
   return `<section class="plan-layout">
-    <article class="panel graph-panel"><div class="graph-panel-head"><div><span class="eyebrow">Living dependency graph</span><h3>How Priya's plan fits together</h3></div><div class="graph-legend"><span><i></i>Ready</span><span><i class="watch"></i>Watching</span><span><i class="conflict"></i>Needs attention</span></div></div><div class="graph-wrap"><svg id="dependency-graph" viewBox="0 0 930 450" role="img" aria-label="International-move dependency graph"></svg></div></article>
+    <article class="panel graph-panel"><div class="graph-panel-head"><div><span class="eyebrow">Living dependency graph</span><h3>From prerequisites to outcomes</h3><p>Read top to bottom. Every connection explains what unlocks the next step.</p></div><div class="graph-legend"><span><i class="complete"></i>Complete</span><span><i class="ready"></i>Ready</span><span><i class="watch"></i>Watching</span><span><i class="conflict"></i>Needs attention</span></div></div><div class="graph-wrap"><svg id="dependency-graph" viewBox="0 0 820 720" role="img" aria-label="Top-to-bottom international-move dependency graph"></svg></div></article>
     <aside class="plan-side"><article class="panel plan-summary"><h3>Plan integrity</h3><p>A task is complete only when its outcome is supported by evidence. The model may propose impact; deterministic code owns graph mutation.</p><div class="plan-stat"><span>Obligations</span><strong>${state.nodes.length}</strong></div><div class="plan-stat"><span>Dependencies</span><strong>${state.edges.length}</strong></div><div class="plan-stat"><span>Evidence sources</span><strong>${state.sources.length}</strong></div><div class="plan-stat"><span>Open conflicts</span><strong style="color:${state.metrics.conflicts ? "var(--red)" : "var(--green)"}">${state.metrics.conflicts}</strong></div></article><article class="panel plan-summary"><h3>Why a graph?</h3><p>A checklist says orientation changed. The graph knows that arrival, pickup, housing, check-in, status activation, banking, employment, and classes may be connected.</p><button class="button soft" data-tab="activity">Inspect the audit trail →</button></article></aside>
   </section>`;
 }
@@ -495,19 +526,40 @@ function edgeIsHot(edge) {
 function renderDependencyGraph() {
   const svg = $("#dependency-graph");
   if (!svg) return;
-  const nodes = new Map(state.nodes.map((node) => [node.id, node]));
+  const layout = {
+    visa: [410, 18],
+    arrival: [410, 118],
+    "airport-pickup": [105, 235],
+    housing: [315, 235],
+    orientation: [620, 235],
+    insurance: [105, 365],
+    "local-id": [315, 365],
+    "student-checkin": [620, 365],
+    "student-status": [620, 480],
+    classes: [190, 620],
+    banking: [410, 620],
+    employment: [630, 620],
+  };
+  const positioned = state.nodes.map((node) => {
+    const [x, y] = layout[node.id] || [410, 620];
+    return { ...node, x, y };
+  });
+  const nodes = new Map(positioned.map((node) => [node.id, node]));
   const edges = state.edges.map((edge) => {
     const from = nodes.get(edge.source);
     const to = nodes.get(edge.target);
     if (!from || !to) return "";
-    const x1 = from.x + 68;
-    const y1 = from.y + 24;
-    const x2 = to.x - 68;
-    const y2 = to.y + 24;
-    const mid = (x1 + x2) / 2;
-    return `<path class="graph-edge ${edgeIsHot(edge) ? "hot" : ""}" d="M ${x1} ${y1} C ${mid} ${y1}, ${mid} ${y2}, ${x2} ${y2}" />`;
+    const x1 = from.x;
+    const y1 = from.y + 66;
+    const x2 = to.x;
+    const y2 = to.y;
+    const mid = (y1 + y2) / 2;
+    return `<path class="graph-edge ${edgeIsHot(edge) ? "hot" : ""}" d="M ${x1} ${y1} C ${x1} ${mid}, ${x2} ${mid}, ${x2} ${y2}" />`;
   }).join("");
-  const cards = state.nodes.map((node) => `<g class="node-card ${node.status}" transform="translate(${node.x - 68}, ${node.y})" data-node="${node.id}"><rect width="136" height="48"></rect><circle cx="13" cy="13" r="5"></circle><text class="label" x="25" y="17">${escapeHtml(node.label)}</text><text class="meta" x="13" y="36">${escapeHtml(node.deadline || node.category)}</text></g>`).join("");
+  const cards = positioned.map((node) => {
+    const status = node.status === "pending_approval" ? "needs attention" : node.status.replaceAll("_", " ");
+    return `<g class="node-card ${node.status}" transform="translate(${node.x - 88}, ${node.y})" data-node="${node.id}"><rect class="card-bg" width="176" height="66"></rect><rect class="status-stripe" width="7" height="66"></rect><circle cx="158" cy="16" r="7"></circle><text class="label" x="17" y="25">${escapeHtml(node.label)}</text><text class="meta" x="17" y="45">${escapeHtml(node.deadline || node.category)}</text><text class="status-label" x="168" y="48" text-anchor="end">${escapeHtml(status)}</text></g>`;
+  }).join("");
   svg.innerHTML = `<g>${edges}${cards}</g>`;
   $$(".node-card", svg).forEach((card) => card.addEventListener("click", () => {
     const node = state.nodes.find((item) => item.id === card.dataset.node);
@@ -516,9 +568,24 @@ function renderDependencyGraph() {
 }
 
 function renderDocuments(embedded = false) {
+  const selectedSource = state.sources.find((source) => source.id === selectedDocument);
+  const selectedIndex = selectedSource ? state.sources.indexOf(selectedSource) : -1;
+  const preview = selectedSource ? (() => {
+    const profile = documentProfile(selectedSource, selectedIndex);
+    const linkedNodes = state.nodes.filter((node) => node.source_ids.includes(selectedSource.id));
+    return `<article class="panel document-preview">
+      <div class="document-paper"><span class="paper-mark">${escapeHtml(profile.mark)}</span><small>SYNTHETIC DEMO DOCUMENT</small><strong>${escapeHtml(selectedSource.issuer)}</strong><i></i><i></i><p>${escapeHtml(selectedSource.excerpt)}</p><i></i><i class="short"></i><b>Verified copy</b></div>
+      <div class="document-preview-copy"><button class="document-close" data-document-close aria-label="Close document preview">×</button><span class="eyebrow">Evidence preview</span><h3>${escapeHtml(profile.name)}</h3><p>${escapeHtml(selectedSource.excerpt)}</p><div class="document-facts"><div><span>Issuer</span><strong>${escapeHtml(selectedSource.issuer)}</strong></div><div><span>Imported from</span><strong>${escapeHtml(profile.origin)}</strong></div><div><span>File</span><strong>${profile.pages} page${profile.pages === 1 ? "" : "s"} · ${profile.size}</strong></div><div><span>Confidence</span><strong>Verified source</strong></div></div><div class="linked-obligations"><span>Supports ${linkedNodes.length} journey obligation${linkedNodes.length === 1 ? "" : "s"}</span>${linkedNodes.map((node) => `<b>${escapeHtml(node.label)}</b>`).join("")}</div></div>
+    </article>`;
+  })() : "";
   const body = `
     <section class="document-summary"><div class="doc-stat"><span>Evidence sources</span><strong>${state.sources.length}</strong></div><div class="doc-stat"><span>Verified</span><strong>${state.sources.length}</strong></div><div class="doc-stat"><span>Missing</span><strong>0</strong></div><div class="doc-stat"><span>Consequential claims cited</span><strong>100%</strong></div></section>
-    <article class="panel documents-panel"><div class="table-toolbar"><strong>Journey evidence vault</strong><input placeholder="Find a document…" aria-label="Find a document" /></div><div class="doc-sources">${state.sources.map((source) => `<div class="document-row"><span class="doc-icon">▤</span><div><strong>${escapeHtml(source.title)}</strong><span>${escapeHtml(source.excerpt)}</span></div><span>${escapeHtml(source.issuer)}</span><span>${escapeHtml(source.kind.replaceAll("_", " "))}</span><span class="doc-badge">Verified</span></div>`).join("")}</div></article>`;
+    ${preview}
+    <article class="panel documents-panel"><div class="table-toolbar"><div><strong>Journey evidence vault</strong><span>Prefilled synthetic packet · Click any file to inspect its role</span></div><input placeholder="Find a document…" aria-label="Find a document" /></div><div class="doc-sources">${state.sources.map((source, index) => {
+      const profile = documentProfile(source, index);
+      const linked = state.nodes.filter((node) => node.source_ids.includes(source.id)).length;
+      return `<button class="document-card ${selectedDocument === source.id ? "selected" : ""}" data-document="${source.id}"><span class="document-thumb"><i>${escapeHtml(profile.mark)}</i><small>SYNTHETIC</small><b>${profile.name.endsWith(".eml") ? "EMAIL" : "PDF"}</b><em></em><em></em><em></em></span><span class="document-card-copy"><strong>${escapeHtml(profile.name)}</strong><span>${escapeHtml(source.title)}</span><small>${profile.pages} page${profile.pages === 1 ? "" : "s"} · ${profile.size} · ${profile.date}</small></span><span class="document-card-foot"><i class="doc-badge">Verified</i><b>${linked} linked obligation${linked === 1 ? "" : "s"}</b></span></button>`;
+    }).join("")}</div></article>`;
   if (embedded) return `<section style="margin-top:17px">${body}</section>`;
   return `<header class="page-header"><div><span class="eyebrow">Evidence before assertion</span><h1>Your documents</h1><p>Bureaucracy OS requests only what the journey needs, explains why it is needed, and links every consequential claim back to its source.</p></div><button class="button dark" data-setup>Preview document setup</button></header>${body}`;
 }
@@ -547,7 +614,7 @@ function auditItems() {
 
 function renderActivity(embedded = false) {
   const items = auditItems();
-  const body = `<section class="activity-layout"><article class="panel audit-panel"><p class="audit-date">Newest first · Complete evidence trail</p>${items.map((item) => `<div class="audit-row"><span class="audit-dot ${item.alert ? "alert" : ""}">${item.kind}</span><div><strong>${escapeHtml(item.title)}</strong><p>${escapeHtml(item.detail)}</p><div class="audit-proof">${item.proof.map((proof) => `<span>${escapeHtml(proof)}</span>`).join("")}</div></div><time>${item.time || "Recorded"}</time></div>`).join("")}</article><aside class="audit-side"><article class="panel audit-summary"><h3>Audit integrity</h3><p>Reasoning, validation, authority, execution, and verification remain distinct and inspectable.</p><div class="audit-stat"><span>Events processed</span><strong>${state.events.filter((event) => event.status === "completed").length}</strong></div><div class="audit-stat"><span>External actions</span><strong>${state.actions.filter((action) => action.external_id).length}</strong></div><div class="audit-stat"><span>Duplicates prevented</span><strong>${state.metrics.duplicate_actions_prevented}</strong></div><div class="audit-stat"><span>Uncited consequential claims</span><strong>0</strong></div></article><article class="panel audit-summary"><span class="eyebrow">Live architecture proof</span><h3>Running on Google Cloud</h3><p>Gemini 3.7 Flash · Google ADK · Cloud Run · Firestore · Pub/Sub · Secret Manager · Gmail API</p><a class="button soft" href="/api/health" target="_blank" rel="noreferrer">Open health proof ↗</a></article></aside></section>`;
+  const body = `<section class="activity-layout"><article class="panel audit-panel"><p class="audit-date">Newest first · Complete evidence trail</p>${items.map((item) => `<div class="audit-row"><span class="audit-dot ${item.alert ? "alert" : ""}">${item.kind}</span><div><strong>${escapeHtml(item.title)}</strong><p>${escapeHtml(item.detail)}</p><div class="audit-proof">${item.proof.map((proof) => `<span>${escapeHtml(proof)}</span>`).join("")}</div></div><time>${item.time || "Recorded"}</time></div>`).join("")}</article><aside class="audit-side"><article class="panel audit-summary"><h3>Audit integrity</h3><p>Reasoning, validation, authority, execution, and verification remain distinct and inspectable.</p><div class="audit-stat"><span>Events processed</span><strong>${state.events.filter((event) => event.status === "completed").length}</strong></div><div class="audit-stat"><span>External actions</span><strong>${state.actions.filter((action) => action.external_id).length}</strong></div><div class="audit-stat"><span>Duplicates prevented</span><strong>${state.metrics.duplicate_actions_prevented}</strong></div><div class="audit-stat"><span>Uncited consequential claims</span><strong>0</strong></div>${state.phase === "reply_received" && !pendingDecision() ? `<div class="retry-proof"><span class="eyebrow">At-least-once delivery</span><strong>${state.metrics.duplicate_actions_prevented ? "Retry protection verified" : "Prove duplicate safety"}</strong><p>${state.metrics.duplicate_actions_prevented ? "The repeated source event was recorded and ignored. No external action ran twice." : "Replay the last monitored source event. The semantic guard should prevent a second action or mutation."}</p><button class="button ${state.metrics.duplicate_actions_prevented ? "soft" : "dark"}" data-demo-action="duplicate" ${state.metrics.duplicate_actions_prevented ? "disabled" : ""}>${state.metrics.duplicate_actions_prevented ? "✓ Duplicate ignored" : "Replay source event"}</button></div>` : ""}</article><article class="panel audit-summary"><span class="eyebrow">Live architecture proof</span><h3>Running on Google Cloud</h3><p>Gemini 3.7 Flash · Google ADK · Cloud Run · Firestore · Pub/Sub · Secret Manager · Gmail API</p><a class="button soft" href="/api/health" target="_blank" rel="noreferrer">Open health proof ↗</a></article></aside></section>`;
   if (embedded) return `<section style="margin-top:17px">${body}</section>`;
   return `<header class="page-header"><div><span class="eyebrow">No black boxes</span><h1>Activity & audit</h1><p>See what changed, what the model proposed, what deterministic code verified, which rule allowed or stopped an action, and how success was established.</p></div></header>${body}`;
 }
@@ -569,7 +636,7 @@ function renderPreview() {
 
 const setupScreens = [
   () => `<h3>What outcome are you working toward?</h3><p>You should not need to know the department, form number, or process name before starting. Bureaucracy OS begins with the life outcome.</p><div class="setup-choice-grid"><div class="setup-choice selected"><strong>Move abroad for university</strong><span>Coordinate travel, housing, onboarding, documents, and institutional requirements.</span></div><div class="setup-choice"><strong>Move abroad for work</strong><span>Build around employer, travel, housing, identity, and local setup.</span></div><div class="setup-choice"><strong>Help a family member</strong><span>Make roles, consent, personal declarations, and required presence explicit.</span></div><div class="setup-choice"><strong>Something else</strong><span>Describe the outcome and build from applicable official journey modules.</span></div></div>`,
-  () => `<h3>Only the facts that change the path</h3><p>The demonstration is prefilled for Priya. In a real journey, each answer determines which later questions and obligations actually apply.</p><div class="prefill-banner">✓ Prefilled synthetic persona for the live Taskmaster demonstration</div><div class="form-grid"><div class="form-field"><label>Person completing the journey</label><input value="Priya Sharma" readonly /></div><div class="form-field"><label>Current location</label><input value="Bengaluru, India" readonly /></div><div class="form-field"><label>Destination</label><input value="San Francisco, United States" readonly /></div><div class="form-field"><label>Purpose</label><input value="Graduate university program" readonly /></div><div class="form-field"><label>Booked arrival</label><input value="August 24, 2026 · 10:30 AM" readonly /></div><div class="form-field"><label>Program begins</label><input value="September 1, 2026" readonly /></div></div>`,
+  () => `<h3>Only the facts that change the path</h3><p>This guided workspace is prefilled for Priya. In a real journey, each answer determines which later questions and obligations actually apply.</p><div class="prefill-banner">✓ Prefilled synthetic persona · No real student data is used</div><div class="form-grid"><div class="form-field"><label>Person completing the journey</label><input value="Priya Sharma" readonly /></div><div class="form-field"><label>Current location</label><input value="Bengaluru, India" readonly /></div><div class="form-field"><label>Destination</label><input value="San Francisco, United States" readonly /></div><div class="form-field"><label>Purpose</label><input value="Graduate university program" readonly /></div><div class="form-field"><label>Booked arrival</label><input value="August 24, 2026 · 10:30 AM" readonly /></div><div class="form-field"><label>Program begins</label><input value="September 1, 2026" readonly /></div></div>`,
   () => `<h3>Bring evidence once. Reuse it carefully.</h3><p>Every requested source explains why it is needed. Bureaucracy OS extracts candidate facts for confirmation; it does not turn an upload into unquestioned truth.</p><div class="setup-doc-grid">${state.sources.slice(0,6).map((source) => `<div class="setup-doc"><i>▤</i><div><strong>${escapeHtml(source.title)}</strong><span>Supports ${state.nodes.filter((node) => node.source_ids.includes(source.id)).length || 1} obligation${state.nodes.filter((node) => node.source_ids.includes(source.id)).length === 1 ? "" : "s"}</span></div><b>Verified</b></div>`).join("")}</div>`,
   () => `<h3>Decide what your agents may do</h3><p>Authority is configured before the journey begins. Priya chooses preparation and safe execution—not blanket autonomy.</p><div class="setup-choice-grid"><div class="setup-choice selected"><strong>Safe coordination</strong><span>Free, reversible, evidence-backed actions to known official recipients may run.</span></div><div class="setup-choice selected"><strong>Spend limit: $100</strong><span>Anything above the limit returns with options and trade-offs.</span></div><div class="setup-choice selected"><strong>Personal submissions</strong><span>Declarations, signatures, and consequential acknowledgements always stay with Priya.</span></div><div class="setup-choice selected"><strong>Transparent evidence</strong><span>Every consequential claim and action must reveal its source and policy rule.</span></div></div>`,
   () => `<h3>Your journey is ready to build</h3><p>The same engine that prepared this plan will keep it current, coordinate safe work, and react when an external requirement changes.</p><div class="setup-summary"><div class="setup-score"><strong>12</strong><span>evidence-backed obligations</span></div><div class="setup-summary-list"><div><span>Required evidence</span><strong>6 sources verified</strong></div><div><span>Known dependencies</span><strong>10 causal links</strong></div><div><span>External signals</span><strong>4 monitored</strong></div><div><span>Delegation posture</span><strong>Prepare & act safely</strong></div><div><span>Human-only checkpoints</span><strong>Clearly marked</strong></div></div></div>`,
@@ -633,7 +700,7 @@ async function resetScenario() {
   try {
     state = await api("/api/reset", { method: "POST" });
     journeyTab = "overview";
-    toast("The demonstration is back at its fully satisfied steady state.");
+    toast("The guided workspace is back at its fully satisfied steady state.");
   } catch (error) {
     toast(error.message);
   } finally {
@@ -693,6 +760,18 @@ document.addEventListener("click", (event) => {
     openSetup();
     return;
   }
+  const documentTarget = event.target.closest("[data-document]");
+  if (documentTarget) {
+    selectedDocument = documentTarget.dataset.document;
+    render();
+    window.setTimeout(() => $(".document-preview")?.scrollIntoView({ behavior: "smooth", block: "center" }), 30);
+    return;
+  }
+  if (event.target.closest("[data-document-close]")) {
+    selectedDocument = null;
+    render();
+    return;
+  }
   const demoTarget = event.target.closest("[data-demo-action]");
   if (demoTarget) {
     const action = demoTarget.dataset.demoAction;
@@ -700,6 +779,7 @@ document.addEventListener("click", (event) => {
     else if (action === "decision") navigate("decisions");
     else if (action === "reset") resetScenario();
     else if (action === "duplicate") testDuplicate();
+    else if (action === "activity") { journeyTab = "activity"; navigate("journey"); }
     return;
   }
   const approvalTarget = event.target.closest("[data-approve]");

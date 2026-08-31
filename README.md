@@ -23,6 +23,8 @@ Built for the **Google All Things Agentic Hackathon — The Taskmaster** categor
 
 ![Bureaucracy OS containing a changed university requirement](docs/showdown-impact.png)
 
+![Bureaucracy OS evidence vault with synthetic demo documents](docs/showdown-documents.png)
+
 ## The 90-second product story
 
 1. **Start with the platform.** The journey catalogue includes international moves,
@@ -52,6 +54,8 @@ Every journey is composed from the same reusable primitives:
 - **Outcome:** what the person is trying to achieve, expressed without jargon.
 - **Journey graph:** applicable obligations and their causal dependencies.
 - **Evidence vault:** user facts and authoritative requirements, linked to each claim.
+  The guided workspace includes an inspectable synthetic packet with realistic file
+  metadata and explicit links from each document to the obligations it supports.
 - **Coordination:** documents, people, calendars, travel, appointments, offices, and
   professional checkpoints—not merely forms and email.
 - **Constitution:** user-authored limits for money, recipients, irreversible actions,

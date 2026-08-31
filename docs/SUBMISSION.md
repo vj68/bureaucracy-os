@@ -206,9 +206,11 @@ Open **International move**.
 
 ## 1:05–1:50 — Live disruption and agent run
 
-**Screen:** Overview. Click **Receive schedule change**. Keep the live wait.
+**Screen:** Overview. Click **Check for updates** in the connected Northstar inbox.
+Keep the live wait.
 
-> Now an official message moves mandatory orientation before Priya arrives. Cloud Run
+> The connected source found an official message moving mandatory orientation before
+> Priya arrives. Cloud Run
 > invokes a Google ADK agent using Gemini 3.7 Flash on Vertex AI. Gemini proposes the
 > affected subgraph; deterministic code validates every node and evidence source before
 > the graph changes.
@@ -220,7 +222,7 @@ Point to five affected plans, three conflicts, and the trace.
 
 ## 1:50–2:30 — Observe, adapt, and preserve options
 
-**Screen:** Click **Receive university reply**.
+**Screen:** Click **Check for reply**.
 
 > The external reply supplies new evidence: Priya may keep her flight and use a free
 > remote slot. The agents verify the reply, hold the slot, preserve her travel plan,
@@ -239,7 +241,8 @@ Click **Approve as Priya**, then return to the journey.
 
 ## 3:05–3:25 — Retry safety and auditability
 
-**Screen:** Click **Test duplicate delivery**, then open **Activity & audit**.
+**Screen:** Click **View activity**, then **Replay source event** in the audit-integrity
+panel.
 
 > Background systems retry. This replay is recorded and ignored: no second email and
 > no duplicate graph mutation. Every step preserves the event, model interpretation,
