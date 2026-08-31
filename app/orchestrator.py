@@ -142,7 +142,9 @@ class ScenarioOrchestrator:
                 "Ask Northstar Global Office whether Priya can complete an alternate "
                 "check-in without changing her booked flight."
             ),
-            recipient=self.settings.university_demo_email or "international-office@northstar.edu",
+            # Policy is evaluated against the synthetic institution recipient.
+            # A configured demo mailbox is only a transparent delivery override.
+            recipient="international-office@northstar.edu",
             source_ids=["src-flight", "src-orientation-change", "src-onboarding"],
             related_node_ids=list(validated_affected),
         )
@@ -178,7 +180,7 @@ class ScenarioOrchestrator:
             try:
                 if self.settings.gmail_enabled and self.settings.university_demo_email:
                     response = self.gmail.send(
-                        to=inquiry.recipient or self.settings.university_demo_email,
+                        to=self.settings.university_demo_email,
                         subject="Orientation change — alternate international check-in request",
                         body=(
                             "Hello Northstar Global Office,\n\n"

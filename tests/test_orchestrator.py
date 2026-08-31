@@ -28,6 +28,21 @@ def build_orchestrator():
     return store, orchestrator
 
 
+def build_orchestrator_with_delivery_override():
+    settings = Settings(
+        state_backend="memory",
+        gmail_enabled=False,
+        university_demo_email="controlled-inbox@example.com",
+    )
+    store = MemoryScenarioStore()
+    return ScenarioOrchestrator(
+        settings,
+        store,
+        FixtureAnalyzer(),
+        GmailGateway(settings),
+    )
+
+
 async def test_orientation_change_traces_five_impacts_and_blocks_spend():
     _, orchestrator = build_orchestrator()
     state = await orchestrator.process_orientation_change()
@@ -44,6 +59,15 @@ async def test_orientation_change_traces_five_impacts_and_blocks_spend():
     assert inquiry.external_id.startswith("controlled-outbox:")
     assert flight.status == ActionStatus.REQUIRES_APPROVAL
     assert flight.policy_rule == "financial_commitment_limit"
+
+
+async def test_controlled_delivery_override_does_not_change_policy_recipient():
+    orchestrator = build_orchestrator_with_delivery_override()
+    state = await orchestrator.process_orientation_change()
+    inquiry = next(action for action in state.actions if action.id == "action-email-university")
+
+    assert inquiry.recipient == "international-office@northstar.edu"
+    assert inquiry.policy_rule == "within_delegated_authority"
 
 
 async def test_duplicate_event_is_idempotent():
