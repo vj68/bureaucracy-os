@@ -1,40 +1,66 @@
 # Bureaucracy OS
 
-> One changed requirement. Five affected plans. Two autonomous resolutions. One decision for you.
+> **Life, without the paperwork maze.** Choose an outcome. Bureaucracy OS builds the journey, organizes the evidence, watches what changes, completes what you authorized, and brings you in only when you are truly needed.
 
 [Live demo](https://bureaucracy-os-384819375911.us-central1.run.app) · [API health](https://bureaucracy-os-384819375911.us-central1.run.app/api/health)
 
-Bureaucracy OS is a policy-bound administrative agent for people navigating a major
-life transition. The Taskmaster demo follows Priya, a fictional first-time Indian
-graduate student moving from Bengaluru to San Francisco. It turns her onboarding
-packet into an evidence-linked dependency graph, reacts to a changed university
-requirement, performs safe administrative work, and stops exactly where her consent
-is required.
+Bureaucracy OS is a personal operations system for life's unavoidable processes:
+moving countries, buying a home, getting identity documents, coordinating a licence,
+or helping a family member navigate a government journey. It is not a search engine,
+marketplace, chatbot, or generic to-do list. It turns a desired outcome into a living
+model of obligations, evidence, dependencies, people, visits, time, authority, and
+execution.
 
-This is not a chatbot and it is not a generic to-do list. It is a living model of
-obligations, evidence, dependencies, authority, and execution.
+The product catalogue demonstrates that general platform. For the hackathon, one
+journey is implemented end to end: Priya, a fictional first-time Indian graduate
+student, moves from Bengaluru to San Francisco. Her stable plan is disrupted by an
+official university change. Agents wake up, trace the impact, complete permitted work,
+adapt to an external reply, and stop exactly where Priya's consent is required.
 
 Built for the **Google All Things Agentic Hackathon — The Taskmaster** category.
 
-![Bureaucracy OS showing five plans affected by one changed university requirement](docs/dashboard-impact.png)
+![Bureaucracy OS showing the generic life-journey catalogue](docs/showdown-catalogue.png)
 
-## The 90-second demo
+![Bureaucracy OS containing a changed university requirement](docs/showdown-impact.png)
 
-1. Start with 12 obligations mapped to six synthetic sources: travel, housing,
-   admission, student onboarding, identity, and orientation.
-2. Deliver an updated university email. Orientation moves from August 25 to August
-   23—one day before Priya's booked arrival.
-3. Gemini 3.7 Flash, orchestrated through Google ADK, explains the smallest affected
-   subgraph. Deterministic code verifies its node IDs and evidence.
-4. The policy engine sends the permitted zero-cost inquiry, but blocks a proposed
-   $185 flight change because Priya's autonomous-spend limit is $100.
-5. Deliver the university's reply. The agent verifies an alternate remote slot,
-   preserves Priya's flight, and holds the free slot.
-6. The late-arrival acknowledgement is consequential, so the agent stops for Priya's
-   approval. Duplicate delivery proves that no email or mutation runs twice.
+## The 90-second product story
+
+1. **Start with the platform.** The journey catalogue includes international moves,
+   home buying, passports, driving licences, child identity documents, and visas.
+   Preview journeys are clearly labeled; the international-move journey is live.
+2. **Begin from steady state.** Priya has 12 obligations, 10 causal dependencies, six
+   verified synthetic sources, four monitored signals, and a constitution defining
+   what agents may do.
+3. **Introduce a real disruption.** An updated university message moves orientation
+   from August 25 to August 23—before Priya's booked arrival.
+4. **Watch the agents work.** Gemini 3.7 Flash, orchestrated through Google ADK,
+   proposes the affected subgraph. Deterministic code validates it, permits a safe
+   zero-cost inquiry, and stops a proposed $185 flight change above Priya's $100 limit.
+5. **Close the loop.** The external reply offers a free remote slot. The system
+   preserves the original flight, holds the slot, and asks Priya only for the required
+   late-arrival acknowledgement.
+6. **Prove control and reliability.** Priya reviews the evidence and approves. A replay
+   of the original event proves that no email or graph mutation executes twice.
 
 The public demo is intentionally resettable. All people, institutions, addresses,
 documents, and itinerary details in it are synthetic.
+
+## The product model
+
+Every journey is composed from the same reusable primitives:
+
+- **Outcome:** what the person is trying to achieve, expressed without jargon.
+- **Journey graph:** applicable obligations and their causal dependencies.
+- **Evidence vault:** user facts and authoritative requirements, linked to each claim.
+- **Coordination:** documents, people, calendars, travel, appointments, offices, and
+  professional checkpoints—not merely forms and email.
+- **Constitution:** user-authored limits for money, recipients, irreversible actions,
+  submissions, and evidence.
+- **Monitoring:** relevant external signals that may invalidate the current plan.
+- **Bounded execution:** safe work happens automatically; irreducible human acts stay
+  with the user.
+- **Audit:** a legible record of what changed, what the agents inferred, which rule
+  authorized or stopped each action, and what actually happened.
 
 ## Why this is agentic
 
@@ -205,7 +231,7 @@ app/graph.py         Dependency-graph validation
 app/store.py         Memory and Firestore persistence
 app/gmail.py         Google OAuth and Gmail execution adapter
 app/pubsub.py        Pub/Sub push-envelope validation
-app/static/          Purpose-built Taskmaster dashboard
+app/static/          Multi-journey product shell and end-to-end live experience
 tests/               Unit, integration, idempotency, and API tests
 ```
 

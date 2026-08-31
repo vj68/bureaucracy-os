@@ -5,166 +5,117 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Bureaucracy OS — a policy-bound administrative agent for international students."
+      content="Bureaucracy OS turns complicated life processes into clear, monitored, executable journeys."
     />
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 rx=%2216%22 fill=%22%231b2b23%22/><text x=%2232%22 y=%2244%22 text-anchor=%22middle%22 font-family=%22Georgia%22 font-size=%2240%22 fill=%22%23f3c969%22>B</text></svg>" />
-    <title>Bureaucracy OS · One change, handled</title>
+    <meta name="theme-color" content="#132a22" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 rx=%2216%22 fill=%22%23132a22%22/><text x=%2232%22 y=%2244%22 text-anchor=%22middle%22 font-family=%22Georgia%22 font-size=%2240%22 fill=%22%23f1c86a%22>B</text></svg>" />
+    <title>Bureaucracy OS · Life, without the paperwork maze</title>
     <link rel="stylesheet" href="/static/styles.css" />
   </head>
   <body>
-    <div class="grain"></div>
-    <header class="topbar">
-      <a class="brand" href="/" aria-label="Bureaucracy OS home">
-        <span class="brand-mark">B</span>
-        <span>Bureaucracy <i>OS</i></span>
-      </a>
-      <div class="topbar-center">
-        <span class="eyebrow">Taskmaster build</span>
-        <span class="separator"></span>
-        <span id="cloud-status">Google Cloud · local preview</span>
-      </div>
-      <div class="live-pill"><span></span> Policy engine active</div>
-    </header>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <a class="brand" href="#home" data-route="home" aria-label="Bureaucracy OS home">
+          <span class="brand-mark">B</span>
+          <span class="brand-name">Bureaucracy <i>OS</i></span>
+        </a>
 
-    <main>
-      <section class="hero">
-        <div>
-          <p class="overline">A personal administrative delegate</p>
-          <h1>One requirement changed.<br /><em>Five plans felt it.</em></h1>
-          <p class="hero-copy" id="hero-copy">
-            Priya is moving from Bengaluru to San Francisco. Her documents are mapped,
-            her permissions are explicit, and her agent is watching the dependencies.
-          </p>
+        <div class="workspace-switcher">
+          <span class="workspace-avatar">VR</span>
+          <div><strong>My life admin</strong><small>Personal workspace</small></div>
+          <span class="chevron">⌄</span>
         </div>
-        <div class="hero-outcome" id="hero-outcome">
-          <span class="outcome-label">Current outcome</span>
-          <strong>12</strong>
-          <span>obligations mapped to evidence</span>
+
+        <nav class="primary-nav" aria-label="Primary navigation">
+          <p class="nav-label">Workspace</p>
+          <a href="#home" data-route="home" class="nav-item active">
+            <span class="nav-icon">⌂</span><span>Home</span>
+          </a>
+          <a href="#journeys" data-route="journeys" class="nav-item">
+            <span class="nav-icon">◇</span><span>Journeys</span>
+          </a>
+          <a href="#decisions" data-route="decisions" class="nav-item">
+            <span class="nav-icon">✓</span><span>Decisions</span><em id="decision-badge">0</em>
+          </a>
+          <a href="#documents" data-route="documents" class="nav-item">
+            <span class="nav-icon">▤</span><span>Documents</span>
+          </a>
+          <a href="#activity" data-route="activity" class="nav-item">
+            <span class="nav-icon">↻</span><span>Activity</span>
+          </a>
+
+          <p class="nav-label nav-label-spaced">Control</p>
+          <a href="#constitution" data-route="constitution" class="nav-item">
+            <span class="nav-icon">⚙</span><span>My constitution</span>
+          </a>
+        </nav>
+
+        <div class="active-journey-shortcut" data-route="journey" role="button" tabindex="0">
+          <div class="shortcut-top"><span>Active journey</span><i class="status-dot"></i></div>
+          <strong>International move</strong>
+          <small>Bengaluru → San Francisco</small>
+          <div class="shortcut-progress"><i id="sidebar-progress"></i></div>
+          <span id="sidebar-journey-status">12 obligations ready</span>
         </div>
+
+        <div class="sidebar-foot">
+          <div class="trust-line"><span>●</span> Your rules are enforced</div>
+          <small>Private by design · Evidence backed</small>
+        </div>
+      </aside>
+
+      <section class="main-shell">
+        <header class="topbar">
+          <button class="mobile-menu" id="mobile-menu" aria-label="Toggle navigation">☰</button>
+          <div class="breadcrumb" id="breadcrumb"><span>Workspace</span><b>/</b><strong>Home</strong></div>
+          <div class="topbar-actions">
+            <button class="global-search" id="global-search"><span>⌕</span> Find a journey, document, or action <kbd>⌘ K</kbd></button>
+            <div class="cloud-pill" title="Live Google Cloud deployment"><i></i><span id="cloud-status">Connecting</span></div>
+            <button class="notification-button" aria-label="Notifications">♢<i id="notification-dot"></i></button>
+            <button class="profile-button" aria-label="Open profile">VR</button>
+          </div>
+        </header>
+
+        <main class="page-root" id="page-root" tabindex="-1">
+          <div class="page-loading">
+            <span class="loading-orb"></span>
+            <strong>Opening your workspace…</strong>
+          </div>
+        </main>
       </section>
+    </div>
 
-      <section class="command-strip" aria-label="Demo controls">
-        <div class="scenario-person">
-          <div class="avatar">PS</div>
+    <div class="modal-backdrop" id="setup-modal" aria-hidden="true">
+      <section class="setup-modal" role="dialog" aria-modal="true" aria-labelledby="setup-title">
+        <header class="setup-header">
           <div>
-            <strong id="persona-name">Priya Sharma</strong>
-            <span id="persona-route">Bengaluru → San Francisco</span>
+            <span class="eyebrow">Journey setup preview</span>
+            <h2 id="setup-title">Build a journey around your life</h2>
           </div>
-        </div>
-        <div class="phase-track" id="phase-track">
-          <div class="phase active" data-phase="ready"><b>01</b><span>Life mapped</span></div>
-          <div class="phase" data-phase="inquiry_sent"><b>02</b><span>Change analyzed</span></div>
-          <div class="phase" data-phase="reply_received"><b>03</b><span>Path resolved</span></div>
-        </div>
-        <div class="demo-controls">
-          <button class="btn secondary" id="reset-button">Reset</button>
-          <button class="btn primary" id="advance-button">
-            <span id="advance-label">Deliver changed email</span>
-            <span class="arrow">→</span>
-          </button>
-        </div>
+          <button class="icon-button" id="close-setup" aria-label="Close">×</button>
+        </header>
+        <div class="setup-progress" id="setup-progress"></div>
+        <div class="setup-content" id="setup-content"></div>
+        <footer class="setup-footer">
+          <button class="button ghost" id="setup-back">Back</button>
+          <span id="setup-step-label">Step 1 of 4</span>
+          <button class="button primary" id="setup-next">Continue <span>→</span></button>
+        </footer>
       </section>
+    </div>
 
-      <section class="metric-grid" id="metrics" aria-label="Scenario metrics"></section>
-
-      <section class="workspace">
-        <div class="graph-panel panel">
-          <div class="panel-heading">
-            <div>
-              <span class="section-kicker">Living dependency graph</span>
-              <h2>Your move, as a system</h2>
-            </div>
-            <div class="legend">
-              <span><i class="dot complete"></i>Complete</span>
-              <span><i class="dot ready"></i>Ready</span>
-              <span><i class="dot watch"></i>Watching</span>
-              <span><i class="dot conflict"></i>Needs attention</span>
-            </div>
-          </div>
-          <div class="graph-wrap">
-            <svg id="dependency-graph" viewBox="0 0 930 450" role="img" aria-label="Administrative dependency graph"></svg>
-          </div>
-          <div class="graph-footer">
-            <span>Every node opens to its evidence.</span>
-            <span id="graph-version">State version 1</span>
-          </div>
+    <div class="command-palette" id="command-palette" aria-hidden="true">
+      <div class="command-box">
+        <div class="command-input"><span>⌕</span><input id="command-input" placeholder="Find anything in Bureaucracy OS…" /></div>
+        <div class="command-results">
+          <button data-command-route="journey"><i>◇</i><span><strong>International move</strong><small>Active journey</small></span><kbd>↵</kbd></button>
+          <button data-command-route="decisions"><i>✓</i><span><strong>Decisions</strong><small>Items waiting for you</small></span></button>
+          <button data-command-route="documents"><i>▤</i><span><strong>Documents</strong><small>Evidence vault</small></span></button>
+          <button data-command-route="constitution"><i>⚙</i><span><strong>My constitution</strong><small>Authority and consent</small></span></button>
         </div>
-
-        <aside class="agent-panel panel">
-          <div class="agent-header">
-            <div class="agent-orb"><span></span></div>
-            <div>
-              <span class="section-kicker">Agent activity</span>
-              <h2 id="agent-state-title">Quietly watching</h2>
-            </div>
-          </div>
-          <div class="agent-summary" id="agent-summary">
-            No intervention is needed. The current travel plan satisfies the known onboarding path.
-          </div>
-          <div class="trace-list" id="trace-list">
-            <div class="empty-state">A changed requirement will wake the agent.</div>
-          </div>
-          <div class="model-proof">
-            <span>Reasoning</span>
-            <strong>Gemini 3.7 Flash</strong>
-            <small>orchestrated with Google ADK</small>
-          </div>
-        </aside>
-      </section>
-
-      <section class="detail-grid">
-        <div class="panel actions-panel">
-          <div class="panel-heading compact">
-            <div>
-              <span class="section-kicker">Bounded execution</span>
-              <h2>Actions & authority</h2>
-            </div>
-            <span class="constitution-link">Priya's constitution ↗</span>
-          </div>
-          <div id="actions-list" class="actions-list">
-            <div class="empty-state wide">No action has been proposed.</div>
-          </div>
-        </div>
-
-        <div class="panel evidence-panel">
-          <div class="panel-heading compact">
-            <div>
-              <span class="section-kicker">Provenance</span>
-              <h2>Evidence, not assertion</h2>
-            </div>
-            <span class="evidence-count" id="evidence-count">6 sources</span>
-          </div>
-          <div class="evidence-stack" id="evidence-stack"></div>
-        </div>
-      </section>
-
-      <section class="constitution panel">
-        <div class="constitution-intro">
-          <span class="section-kicker">The human remains principal</span>
-          <h2>My agent may act.<br />My rules decide <em>how far.</em></h2>
-          <p>
-            Gemini interprets change. Deterministic code controls authority. Every consequential
-            action carries evidence, a policy decision, and an audit trail.
-          </p>
-        </div>
-        <div class="rules" id="rules">
-          <div><b>01</b><span>Never spend more than <strong>$100</strong> without asking.</span></div>
-          <div><b>02</b><span>Never submit a consequential form on my behalf.</span></div>
-          <div><b>03</b><span>Cite a source for every consequential claim.</span></div>
-          <div><b>04</b><span>Never hide uncertainty or conflicting instructions.</span></div>
-        </div>
-      </section>
-
-      <section class="architecture-strip">
-        <span>Built & deployed with</span>
-        <div><b>Gemini</b><small>3.7 Flash</small></div>
-        <div><b>Google ADK</b><small>Agent orchestration</small></div>
-        <div><b>Cloud Run</b><small>Scale to zero</small></div>
-        <div><b>Firestore</b><small>Persistent life state</small></div>
-        <div><b>Pub/Sub</b><small>Background events</small></div>
-        <div><b>Gmail API</b><small>Authorized action</small></div>
-      </section>
-    </main>
+        <small class="command-hint">Press Esc to close</small>
+      </div>
+    </div>
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
     <script src="/static/app.js" defer></script>
