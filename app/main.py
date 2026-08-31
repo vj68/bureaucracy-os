@@ -23,7 +23,6 @@ store = build_store(settings)
 gmail = GmailGateway(settings)
 analyzer = AdkImpactAnalyzer(settings)
 orchestrator = ScenarioOrchestrator(settings, store, analyzer, gmail)
-oauth_states: set[str] = set()
 
 app = FastAPI(
     title="Bureaucracy OS",
@@ -118,18 +117,16 @@ async def gmail_status():
 @app.get("/auth/gmail/start")
 async def gmail_auth_start():
     try:
-        url, state = gmail.authorization_url()
+        url, _ = gmail.authorization_url()
     except GmailNotConfigured as exc:
         raise HTTPException(status_code=503, detail=str(exc)) from exc
-    oauth_states.add(state)
     return RedirectResponse(url)
 
 
 @app.get("/auth/gmail/callback")
 async def gmail_auth_callback(request: Request, state: str):
-    if state not in oauth_states:
+    if not gmail.valid_state(state):
         raise HTTPException(status_code=400, detail="Invalid or expired OAuth state.")
-    oauth_states.discard(state)
     gmail.exchange_code(str(request.url), state)
     scenario = await store.get()
     email = gmail.connected_email()

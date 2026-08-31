@@ -51,6 +51,8 @@ Bureaucracy OS does more than generate a response:
 
 ## Architecture
 
+![Bureaucracy OS Google Cloud architecture](docs/architecture.png)
+
 ```mermaid
 flowchart LR
     A[Institution change] -->|Pub/Sub push| B[Cloud Run / FastAPI]

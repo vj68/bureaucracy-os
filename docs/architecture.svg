@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1000" viewBox="0 0 1800 1000" role="img" aria-labelledby="title desc">
+  <title id="title">Bureaucracy OS architecture</title>
+  <desc id="desc">Google Cloud architecture separating Gemini interpretation from deterministic authorization and execution.</desc>
+  <defs>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="160%">
+      <feDropShadow dx="0" dy="12" stdDeviation="14" flood-color="#10231d" flood-opacity="0.10"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#61726c"/>
+    </marker>
+    <marker id="allow-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#26765d"/>
+    </marker>
+    <marker id="human-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#df6737"/>
+    </marker>
+    <style>
+      .sans { font-family: Inter, Arial, sans-serif; }
+      .serif { font-family: Georgia, 'Times New Roman', serif; }
+      .kicker { font: 700 18px Inter, Arial, sans-serif; letter-spacing: 4px; text-transform: uppercase; fill: #df6737; }
+      .section { font: 700 15px Inter, Arial, sans-serif; letter-spacing: 3px; text-transform: uppercase; fill: #6d7a76; }
+      .node-title { font: 700 23px Inter, Arial, sans-serif; fill: #172822; }
+      .node-copy { font: 400 16px Inter, Arial, sans-serif; fill: #60706a; }
+      .node-proof { font: 700 14px Inter, Arial, sans-serif; fill: #1d5d4a; letter-spacing: 1px; }
+      .edge { fill: none; stroke: #61726c; stroke-width: 3; marker-end: url(#arrow); }
+      .edge-dashed { fill: none; stroke: #8b9692; stroke-width: 3; stroke-dasharray: 10 9; marker-end: url(#arrow); }
+      .edge-allow { fill: none; stroke: #26765d; stroke-width: 4; marker-end: url(#allow-arrow); }
+      .edge-human { fill: none; stroke: #df6737; stroke-width: 4; marker-end: url(#human-arrow); }
+      .edge-label { font: 700 14px Inter, Arial, sans-serif; letter-spacing: 1px; }
+    </style>
+  </defs>
+
+  <rect width="1800" height="1000" fill="#f2f0e9"/>
+  <circle cx="1640" cy="-10" r="350" fill="#dce9e2" opacity=".7"/>
+  <circle cx="80" cy="1010" r="300" fill="#f3d7c9" opacity=".55"/>
+
+  <text x="90" y="82" class="kicker">Google All Things Agentic · Taskmaster</text>
+  <text x="90" y="148" class="serif" font-size="58" fill="#14251f">Bureaucracy OS</text>
+  <text x="90" y="190" class="sans" font-size="22" fill="#62706b">Gemini interprets change. Deterministic code controls authority.</text>
+
+  <text x="90" y="265" class="section">Signals</text>
+  <text x="435" y="265" class="section">Agent runtime</text>
+  <text x="825" y="265" class="section">Interpretation</text>
+  <text x="1215" y="265" class="section">Authority &amp; action</text>
+
+  <!-- Signal cards -->
+  <g filter="url(#shadow)">
+    <rect x="90" y="305" width="265" height="125" rx="18" fill="#fbfaf5" stroke="#d4d6cf"/>
+    <circle cx="125" cy="343" r="13" fill="#df6737"/>
+    <text x="153" y="351" class="node-title">Pub/Sub</text>
+    <text x="120" y="387" class="node-copy">Changed institution</text>
+    <text x="120" y="411" class="node-copy">message · at-least-once</text>
+
+    <rect x="90" y="465" width="265" height="125" rx="18" fill="#fbfaf5" stroke="#d4d6cf"/>
+    <circle cx="125" cy="503" r="13" fill="#4b9079"/>
+    <text x="153" y="511" class="node-title">Gmail reply</text>
+    <text x="120" y="547" class="node-copy">Verified external evidence</text>
+    <text x="120" y="571" class="node-copy">from authorized account</text>
+
+    <rect x="90" y="625" width="265" height="125" rx="18" fill="#fbfaf5" stroke="#d4d6cf"/>
+    <circle cx="125" cy="663" r="13" fill="#d5a53b"/>
+    <text x="153" y="671" class="node-title">Human principal</text>
+    <text x="120" y="707" class="node-copy">Policies, consent, and</text>
+    <text x="120" y="731" class="node-copy">consequential approvals</text>
+  </g>
+
+  <!-- Runtime -->
+  <g filter="url(#shadow)">
+    <rect x="435" y="305" width="305" height="445" rx="24" fill="#172b24"/>
+    <rect x="470" y="340" width="96" height="34" rx="17" fill="#29443a"/>
+    <text x="490" y="363" class="sans" font-size="14" font-weight="700" fill="#cfe2d9">LIVE</text>
+    <text x="470" y="425" class="serif" font-size="39" fill="#f7f4eb">Cloud Run</text>
+    <text x="470" y="461" class="sans" font-size="18" fill="#b6c6bf">FastAPI orchestrator</text>
+    <line x1="470" y1="500" x2="705" y2="500" stroke="#476157"/>
+    <text x="470" y="547" class="sans" font-size="17" font-weight="700" fill="#f7f4eb">Observe → reason</text>
+    <text x="470" y="581" class="sans" font-size="17" font-weight="700" fill="#f7f4eb">verify → authorize</text>
+    <text x="470" y="615" class="sans" font-size="17" font-weight="700" fill="#f7f4eb">act → observe</text>
+    <line x1="470" y1="650" x2="705" y2="650" stroke="#476157"/>
+    <text x="470" y="690" class="sans" font-size="15" fill="#9eb3aa">Public UI · API · push endpoint</text>
+    <text x="470" y="716" class="sans" font-size="15" fill="#9eb3aa">Scale to zero · max 2 instances</text>
+  </g>
+
+  <!-- Interpretation -->
+  <g filter="url(#shadow)">
+    <rect x="825" y="305" width="305" height="205" rx="24" fill="#fbfaf5" stroke="#cfd4ce"/>
+    <text x="860" y="352" class="node-proof">GOOGLE ADK 2.X</text>
+    <text x="860" y="397" class="node-title">Impact agent</text>
+    <text x="860" y="432" class="node-copy">Typed assessment schema</text>
+    <text x="860" y="458" class="node-copy">and execution trace</text>
+    <rect x="825" y="545" width="305" height="205" rx="24" fill="#1b5042"/>
+    <text x="860" y="592" class="sans" font-size="14" font-weight="700" letter-spacing="1" fill="#b7ded0">VERTEX AI · GLOBAL</text>
+    <text x="860" y="640" class="serif" font-size="34" fill="#f7f4eb">Gemini 3.7 Flash</text>
+    <text x="860" y="681" class="sans" font-size="16" fill="#c7ded5">Smallest affected subgraph</text>
+    <text x="860" y="708" class="sans" font-size="16" fill="#c7ded5">Evidence-bounded reasoning</text>
+  </g>
+
+  <!-- Authority -->
+  <g filter="url(#shadow)">
+    <rect x="1215" y="305" width="490" height="160" rx="24" fill="#fbfaf5" stroke="#cfd4ce"/>
+    <circle cx="1260" cy="350" r="17" fill="#d5a53b"/>
+    <text x="1293" y="359" class="node-title">Graph validator</text>
+    <text x="1250" y="402" class="node-copy">Known node IDs · cited sources · deterministic correction</text>
+
+    <rect x="1215" y="500" width="490" height="160" rx="24" fill="#fbfaf5" stroke="#cfd4ce"/>
+    <circle cx="1260" cy="545" r="17" fill="#df6737"/>
+    <text x="1293" y="554" class="node-title">Policy gate</text>
+    <text x="1250" y="597" class="node-copy">Spend limit · legal submission · reversibility · allowlist</text>
+
+    <rect x="1215" y="700" width="225" height="120" rx="20" fill="#e2eee8" stroke="#8fb9a8"/>
+    <text x="1247" y="746" class="node-proof">ALLOW</text>
+    <text x="1247" y="783" class="node-title">Gmail action</text>
+
+    <rect x="1480" y="700" width="225" height="120" rx="20" fill="#f7e5dc" stroke="#e2a58a"/>
+    <text x="1512" y="746" class="sans" font-size="14" font-weight="700" fill="#b33b2f" letter-spacing="1">ASK HUMAN</text>
+    <text x="1512" y="783" class="node-title">Approval UI</text>
+  </g>
+
+  <!-- State -->
+  <g filter="url(#shadow)">
+    <rect x="610" y="855" width="620" height="100" rx="24" fill="#fbfaf5" stroke="#cfd4ce"/>
+    <ellipse cx="665" cy="891" rx="25" ry="12" fill="#27705a"/>
+    <rect x="640" y="891" width="50" height="24" fill="#27705a"/>
+    <ellipse cx="665" cy="915" rx="25" ry="12" fill="#1e5847"/>
+    <text x="715" y="903" class="node-title">Firestore life state</text>
+    <text x="715" y="931" class="node-copy">Dependency graph · evidence · audit trace · idempotency keys</text>
+  </g>
+
+  <!-- Connections -->
+  <path d="M355 367 C390 367 395 400 435 400" class="edge"/>
+  <path d="M355 527 C395 527 395 530 435 530" class="edge-dashed"/>
+  <path d="M355 687 C395 687 395 665 435 665" class="edge-human"/>
+  <path d="M740 412 C780 412 785 407 825 407" class="edge"/>
+  <path d="M977 510 L977 545" class="edge"/>
+  <path d="M1130 407 C1170 407 1175 385 1215 385" class="edge"/>
+  <path d="M1460 465 L1460 500" class="edge"/>
+  <path d="M1360 660 C1360 680 1328 680 1328 700" class="edge-allow"/>
+  <path d="M1560 660 C1560 680 1592 680 1592 700" class="edge-human"/>
+  <path d="M587 750 C587 820 700 820 700 855" class="edge"/>
+  <path d="M1328 820 C1328 890 1265 905 1230 905" class="edge-allow"/>
+  <path d="M1592 820 C1592 940 1300 930 1230 930" class="edge-human"/>
+
+  <text x="1245" y="684" class="edge-label" fill="#26765d">SAFE + WITHIN POLICY</text>
+  <text x="1540" y="684" class="edge-label" fill="#c34b31">ASK HUMAN</text>
+
+  <rect x="1365" y="870" width="340" height="84" rx="18" fill="#172b24"/>
+  <text x="1395" y="905" class="sans" font-size="14" font-weight="700" fill="#f0c36a">SECRET MANAGER</text>
+  <text x="1395" y="933" class="sans" font-size="15" fill="#c4d5ce">OAuth secrets + durable Gmail token</text>
+</svg>

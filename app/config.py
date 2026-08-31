@@ -22,6 +22,7 @@ class Settings(BaseSettings):
     gmail_client_secret: str | None = None
     gmail_redirect_uri: str = "http://localhost:8080/auth/gmail/callback"
     gmail_token_file: str = "gmail_token.json"
+    gmail_token_secret: str | None = None
     university_demo_email: str | None = None
 
 
