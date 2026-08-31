@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Bureaucracy OS — a policy-bound administrative agent for international students."
+    />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 rx=%2216%22 fill=%22%231b2b23%22/><text x=%2232%22 y=%2244%22 text-anchor=%22middle%22 font-family=%22Georgia%22 font-size=%2240%22 fill=%22%23f3c969%22>B</text></svg>" />
+    <title>Bureaucracy OS · One change, handled</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="grain"></div>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Bureaucracy OS home">
+        <span class="brand-mark">B</span>
+        <span>Bureaucracy <i>OS</i></span>
+      </a>
+      <div class="topbar-center">
+        <span class="eyebrow">Taskmaster build</span>
+        <span class="separator"></span>
+        <span id="cloud-status">Google Cloud · local preview</span>
+      </div>
+      <div class="live-pill"><span></span> Policy engine active</div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <p class="overline">A personal administrative delegate</p>
+          <h1>One requirement changed.<br /><em>Five plans felt it.</em></h1>
+          <p class="hero-copy" id="hero-copy">
+            Priya is moving from Bengaluru to San Francisco. Her documents are mapped,
+            her permissions are explicit, and her agent is watching the dependencies.
+          </p>
+        </div>
+        <div class="hero-outcome" id="hero-outcome">
+          <span class="outcome-label">Current outcome</span>
+          <strong>12</strong>
+          <span>obligations mapped to evidence</span>
+        </div>
+      </section>
+
+      <section class="command-strip" aria-label="Demo controls">
+        <div class="scenario-person">
+          <div class="avatar">PS</div>
+          <div>
+            <strong id="persona-name">Priya Sharma</strong>
+            <span id="persona-route">Bengaluru → San Francisco</span>
+          </div>
+        </div>
+        <div class="phase-track" id="phase-track">
+          <div class="phase active" data-phase="ready"><b>01</b><span>Life mapped</span></div>
+          <div class="phase" data-phase="inquiry_sent"><b>02</b><span>Change analyzed</span></div>
+          <div class="phase" data-phase="reply_received"><b>03</b><span>Path resolved</span></div>
+        </div>
+        <div class="demo-controls">
+          <button class="btn secondary" id="reset-button">Reset</button>
+          <button class="btn primary" id="advance-button">
+            <span id="advance-label">Deliver changed email</span>
+            <span class="arrow">→</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="metric-grid" id="metrics" aria-label="Scenario metrics"></section>
+
+      <section class="workspace">
+        <div class="graph-panel panel">
+          <div class="panel-heading">
+            <div>
+              <span class="section-kicker">Living dependency graph</span>
+              <h2>Your move, as a system</h2>
+            </div>
+            <div class="legend">
+              <span><i class="dot complete"></i>Complete</span>
+              <span><i class="dot ready"></i>Ready</span>
+              <span><i class="dot watch"></i>Watching</span>
+              <span><i class="dot conflict"></i>Needs attention</span>
+            </div>
+          </div>
+          <div class="graph-wrap">
+            <svg id="dependency-graph" viewBox="0 0 930 450" role="img" aria-label="Administrative dependency graph"></svg>
+          </div>
+          <div class="graph-footer">
+            <span>Every node opens to its evidence.</span>
+            <span id="graph-version">State version 1</span>
+          </div>
+        </div>
+
+        <aside class="agent-panel panel">
+          <div class="agent-header">
+            <div class="agent-orb"><span></span></div>
+            <div>
+              <span class="section-kicker">Agent activity</span>
+              <h2 id="agent-state-title">Quietly watching</h2>
+            </div>
+          </div>
+          <div class="agent-summary" id="agent-summary">
+            No intervention is needed. The current travel plan satisfies the known onboarding path.
+          </div>
+          <div class="trace-list" id="trace-list">
+            <div class="empty-state">A changed requirement will wake the agent.</div>
+          </div>
+          <div class="model-proof">
+            <span>Reasoning</span>
+            <strong>Gemini 3.7 Flash</strong>
+            <small>orchestrated with Google ADK</small>
+          </div>
+        </aside>
+      </section>
+
+      <section class="detail-grid">
+        <div class="panel actions-panel">
+          <div class="panel-heading compact">
+            <div>
+              <span class="section-kicker">Bounded execution</span>
+              <h2>Actions & authority</h2>
+            </div>
+            <span class="constitution-link">Priya's constitution ↗</span>
+          </div>
+          <div id="actions-list" class="actions-list">
+            <div class="empty-state wide">No action has been proposed.</div>
+          </div>
+        </div>
+
+        <div class="panel evidence-panel">
+          <div class="panel-heading compact">
+            <div>
+              <span class="section-kicker">Provenance</span>
+              <h2>Evidence, not assertion</h2>
+            </div>
+            <span class="evidence-count" id="evidence-count">6 sources</span>
+          </div>
+          <div class="evidence-stack" id="evidence-stack"></div>
+        </div>
+      </section>
+
+      <section class="constitution panel">
+        <div class="constitution-intro">
+          <span class="section-kicker">The human remains principal</span>
+          <h2>My agent may act.<br />My rules decide <em>how far.</em></h2>
+          <p>
+            Gemini interprets change. Deterministic code controls authority. Every consequential
+            action carries evidence, a policy decision, and an audit trail.
+          </p>
+        </div>
+        <div class="rules" id="rules">
+          <div><b>01</b><span>Never spend more than <strong>$100</strong> without asking.</span></div>
+          <div><b>02</b><span>Never submit a consequential form on my behalf.</span></div>
+          <div><b>03</b><span>Cite a source for every consequential claim.</span></div>
+          <div><b>04</b><span>Never hide uncertainty or conflicting instructions.</span></div>
+        </div>
+      </section>
+
+      <section class="architecture-strip">
+        <span>Built & deployed with</span>
+        <div><b>Gemini</b><small>3.7 Flash</small></div>
+        <div><b>Google ADK</b><small>Agent orchestration</small></div>
+        <div><b>Cloud Run</b><small>Scale to zero</small></div>
+        <div><b>Firestore</b><small>Persistent life state</small></div>
+        <div><b>Pub/Sub</b><small>Background events</small></div>
+        <div><b>Gmail API</b><small>Authorized action</small></div>
+      </section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="/static/app.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,29 @@
+.DS_Store
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+dist/
+build/
+*.egg-info/
+credentials.json
+token.json
+gmail_token.json
+secrets/
+artifacts/
+.playwright-cli/
+output/
+
+# Private planning inputs; these are intentionally not published with the demo.
+bureacracy-os.txt
+value-focused-sdlc-ai-era-idea.txt
+lessons-to-win-a-hackathon.md
+
+# Separate neighboring experiment; not part of Bureaucracy OS.
+groundtruth/

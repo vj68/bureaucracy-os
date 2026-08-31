@@ -1,0 +1,2 @@
+"""Bureaucracy OS application package."""
+
